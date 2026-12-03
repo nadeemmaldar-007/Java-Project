@@ -1,0 +1,44 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.log
+
+# Runtime data created by the app (attachments, e-mail pickup folder, local databases)
+**/App_Data/
+*.db
+*.db-shm
+*.db-wal
+
+# Angular / Node
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+frontend/coverage/
+npm-debug.log*
+
+# Angular build output is written into the API's wwwroot by `npm run build`; keep the folder, not its contents
+src/Mwo.Api/wwwroot/*
+!src/Mwo.Api/wwwroot/.gitkeep
+
+# Secrets and local settings (secrets live in dotnet user-secrets; never commit them)
+appsettings.Local.json
+appsettings.*.local.json
+*.pfx
+.env
+.env.*
+
+# Test output
+ui-shots/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

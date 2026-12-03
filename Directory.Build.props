@@ -1,0 +1,22 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS1591/CS1573/CS1572/CS1587 = incomplete XML comments on members; descriptions are written where they matter (Swagger). -->
+    <NoWarn>$(NoWarn);CS1591;CS1573;CS1572;CS1587</NoWarn>
+    <!-- Guardrail: warnings are errors in CI (GitHub Actions sets CI=true). See docs/decisions/0006-warnings-as-errors-in-ci.md -->
+    <TreatWarningsAsErrors Condition="'$(CI)' == 'true'">true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Guardrail: banned APIs (DateTime.Now, Console.*, Thread.Sleep, raw SQL strings). Disable only for offline builds: -p:UseBannedApiAnalyzer=false -->
+  <ItemGroup Condition="'$(UseBannedApiAnalyzer)' != 'false'">
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="3.3.*" PrivateAssets="all" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" />
+  </ItemGroup>
+
+</Project>

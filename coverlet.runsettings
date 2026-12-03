@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Settings for code coverage of the .NET tests (coverlet collector).
+  Used by scripts/coverage.ps1, scripts/coverage.sh and the CI workflow:
+      dotnet test Mwo.sln --settings coverlet.runsettings --collect:"XPlat Code Coverage"
+  Only the application's own assemblies are measured. Generated EF Core migrations and compiler-generated code are left out,
+  because nobody writes tests for them and they would hide the real numbers.
+-->
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <Include>[Mwo.Domain]*,[Mwo.Application]*,[Mwo.Infrastructure]*,[Mwo.Api]*</Include>
+          <ExcludeByFile>**/Persistence/Migrations/**/*.cs</ExcludeByFile>
+          <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
+          <SkipAutoProps>true</SkipAutoProps>
+          <DeterministicReport>true</DeterministicReport>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

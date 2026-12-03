@@ -1,0 +1,9 @@
+P:System.DateTime.Now;Use the injected TimeProvider (and PlantTime for plant-local dates) so time-based logic is testable
+P:System.DateTime.UtcNow;Use the injected TimeProvider so time-based logic is testable
+P:System.DateTime.Today;Use PlantTime.Today(TimeProvider, TimeZoneInfo)
+P:System.DateTimeOffset.Now;Use the injected TimeProvider so time-based logic is testable
+P:System.DateTimeOffset.UtcNow;Use the injected TimeProvider so time-based logic is testable
+T:System.Console;Use ILogger. The CLI verbs go through CliConsole, which carries the only suppression
+M:System.Threading.Thread.Sleep(System.Int32);Use await Task.Delay with the TimeProvider
+M:System.Threading.Thread.Sleep(System.TimeSpan);Use await Task.Delay with the TimeProvider
+M:Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.ExecuteSqlRaw(Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade,System.String,System.Object[]);No raw SQL strings. Use LINQ or parameterised ExecuteSql
